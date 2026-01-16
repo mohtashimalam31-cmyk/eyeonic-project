@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eyeonic | Clinical Luxury Eyewear</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-black: #0d0d0d;
+            --secondary-gray: #888;
+            --bg-light: #f9f9f9;
+            --accent-gold: #c5a059;
+            --accent-soft-gold: #e2cfab;
+            --glass-white: rgba(255, 255, 255, 0.92);
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: #2c2c2c;
+            overflow-x: hidden;
+            background-color: #fff;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            cursor: none;
+            /* Hide default cursor */
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .navbar-brand,
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.01em;
+        }
+
+        /* --- LUXURY CURSOR --- */
+        #custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent-gold);
+            background: rgba(197, 160, 89, 0.2);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background 0.3s, transform 0.1s;
+            mix-blend-mode: difference;
+            left: -100px;
+            top: -100px;
+        }
+
+        #custom-cursor.hovered {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+            backdrop-filter: blur(2px);
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            #custom-cursor {
+                display: none;
+            }
+
+            body {
+                cursor: auto;
+            }
+        }
+
+        /* --- ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: all 1.2s cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .delay-1 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.6s;
+        }
+
+        /* --- NAVIGATION --- */
+        .top-header {
+            background: var(--primary-black);
+            color: #fff;
+            padding: 10px;
+            font-size: 11px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 1031;
+        }
+
+        .navbar {
+            background: var(--glass-white) !important;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 0 15px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 5px;
+            left: 0;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-gold) !important;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-container {
+            height: 90vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* --- MANIFESTO SECTION --- */
+        .manifesto-section {
+            /* Reduced padding from 140px */
+            padding: 80px 0;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .manifesto-text {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.25rem;
+            color: #444;
+            line-height: 2;
+        }
+
+        .manifesto-sacred {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: var(--primary-black);
+        }
+
+        /* --- EYEONIC MANIFESTO PROMPT STYLES --- */
+        .eyeonic-prompt {
+            /* Reduced padding from 160px */
+            padding: 90px 0;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .eyeonic-line {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            font-weight: 500;
+            line-height: 1.6;
+            color: #111;
+            margin-bottom: 30px;
+        }
+
+        .eyeonic-line span {
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .eyeonic-separator {
+            width: 80px;
+            height: 2px;
+            background: var(--accent-gold);
+            margin: 0 auto 40px auto;
+        }
+
+        .eyeonic-paragraph {
+            font-size: 1.05rem;
+            color: #555;
+            max-width: 780px;
+            margin: 0 auto 35px auto;
+            line-height: 1.9;
+        }
+
+        .eyeonic-signoff {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #222;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- EYEONIC CLINICAL PHILOSOPHY STYLES --- */
+        .eyeonic-clinical {
+            /* Reduced padding from 170px */
+            padding: 90px 0;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .eyeonic-clinical .container {
+            max-width: 900px;
+        }
+
+        .eyeonic-clinical-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            font-weight: 600;
+            text-align: center;
+            color: #111;
+            margin-bottom: 40px;
+        }
+
+        .eyeonic-clinical-text {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: #555;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .eyeonic-clinical-text strong {
+            color: #111;
+            font-weight: 600;
+        }
+
+        .eyeonic-clinical-divider {
+            width: 90px;
+            height: 2px;
+            background: var(--accent-gold);
+            margin: 50px auto;
+        }
+
+        .eyeonic-clinical-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-style: italic;
+            text-align: center;
+            color: #222;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .eyeonic-clinical-signature {
+            text-align: center;
+            font-size: 1.15rem;
+            letter-spacing: 0.8px;
+            color: #111;
+
+        }
+
+        /* --- EYEONIC CONSCIOUS LUXURY STYLES --- */
+        .eyeonic-conscious {
+            /* Reduced padding from 180px */
+            padding: 90px 0;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .eyeonic-conscious .container {
+            max-width: 900px;
+        }
+
+        .eyeonic-conscious-intro {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 500;
+            line-height: 1.6;
+            color: #111;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .eyeonic-conscious-text {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: #555;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .eyeonic-conscious-text strong {
+            color: #111;
+            font-weight: 600;
+        }
+
+        .eyeonic-conscious-divider {
+            width: 90px;
+            height: 2px;
+            background: var(--accent-gold);
+            margin: 50px auto;
+        }
+
+        .eyeonic-conscious-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            text-align: center;
+            color: #222;
+            line-height: 1.75;
+            margin-bottom: 40px;
+        }
+
+        .eyeonic-conscious-signature {
+            text-align: center;
+            font-size: 1.1rem;
+            letter-spacing: 0.8px;
+            color: #111;
+        }
+
+        /* --- LENS TECHNOLOGY STYLES --- */
+        .lens-showcase {
+            /* Reduced padding from 140px */
+            padding: 80px 0;
+            background-color: #fcfcfc;
+        }
+
+        .lens-orb {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #eee;
+            transition: 0.5s;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .lens-orb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(1.1);
+        }
+
+        .lens-card:hover .lens-orb {
+            transform: scale(1.05);
+            border-color: var(--accent-gold);
+        }
+
+        /* --- ELEGANT DIVIDER SECTION --- */
+        .luxe-divider {
+            /* Reduced padding from 120px */
+            padding: 80px 0;
+            background-color: var(--primary-black);
+            background-image: linear-gradient(45deg, #0d0d0d 25%, #151515 25%, #151515 50%, #0d0d0d 50%, #0d0d0d 75%, #151515 75%, #151515 100%);
+            background-size: 56.57px 56.57px;
+            color: #fff;
+            text-align: center;
+            border-top: 1px solid var(--accent-gold);
+            border-bottom: 1px solid var(--accent-gold);
+        }
+
+        /* --- SHOP SECTION --- */
+        .section-padding {
+            /* Reduced padding from 150px */
+            padding: 80px 0;
+        }
+
+        .brand-accent,
+        .section-title {
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-size: 13px;
+            display: block;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .shop-card {
+            border: none;
+            background: transparent;
+            transition: all 0.5s ease;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .shop-img-wrapper {
+            height: 400px;
+            overflow: hidden;
+            background: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+            border-radius: 2px;
+        }
+
+        .shop-card:hover .shop-img-wrapper {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            transform: translateY(-10px);
+        }
+
+        .shop-img-wrapper img {
+            width: 85%;
+            transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .shop-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .btn-custom-dark {
+            background-color: var(--primary-black);
+            color: #fff;
+            border-radius: 0;
+            padding: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            width: 100%;
+            border: none;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-custom-dark::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gold);
+            transition: all 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+            z-index: -1;
+        }
+
+        .btn-custom-dark:hover::before {
+            left: 0;
+        }
+
+        .badge-custom {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 12px;
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #fff;
+            z-index: 2;
+            letter-spacing: 1px;
+        }
+
+        /* --- ANATOMY SECTION --- */
+        #anatomy::after {
+            content: 'ENGINEERING';
+            position: absolute;
+            top: 40%;
+            left: 40%;
+            transform: translate(-40%, -40%);
+            font-size: 10vw;
+            font-family: 'Playfair Display';
+            font-weight: 800;
+            color: rgba(0, 0, 0, 0.03);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .anatomy-feature-card {
+            position: relative;
+            padding: 20px 0 20px 30px;
+            border-left: 1px solid #eee;
+            transition: 0.5s;
+            background: transparent;
+            z-index: 1;
+        }
+
+        .dynamic-gold-border {
+            position: absolute;
+            left: -1px;
+            top: 0;
+            width: 2px;
+            height: 0;
+            background: var(--accent-gold);
+            transition: height 0.6s ease;
+        }
+
+        .anatomy-feature-card:hover .dynamic-gold-border {
+            height: 100%;
+        }
+
+        .anatomy-feature-card:hover {
+            padding-left: 40px;
+            background: rgba(197, 160, 89, 0.05);
+        }
+
+        /* SCALE DOWN ANATOMY IMAGE */
+        .anatomy-central-img {
+            max-width: 250px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.8s ease;
+        }
+
+        .anatomy-central-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- TESTIMONIAL SECTION --- */
+        .testimonial-quote {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--primary-black);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .testimonial-quote::before {
+            content: '“';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 6rem;
+            color: var(--accent-gold);
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        /* --- FEATURE INTEGRATION STYLES --- */
+        .x_wd_display_circle {
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%;
+            padding: 5px 25px;
+            display: inline-block;
+        }
+
+        .x_wd_display_underline {
+            border-bottom: 3px solid var(--accent-gold);
+        }
+
+        .s_wd_features_item {
+            margin-bottom: 45px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: 0.3s;
+        }
+
+        .s_wd_features_item:hover {
+            border-bottom-color: var(--accent-gold);
+        }
+
+        /* --- FOOTER & MISC --- */
+        footer {
+            background: #0a0a0a;
+            color: #777;
+            /* Reduced top padding from 100px */
+            padding: 60px 0 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-link {
+            color: #777;
+            text-decoration: none;
+            transition: 0.4s;
+            font-size: 0.88rem;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-gold);
+        }
+
+        .text-gold {
+            color: var(--accent-gold);
+        }
+
+
+        .eyeonic-footer {
+            background: #0d0d0d;
+            padding: 100px 0 40px;
+            color: #bbb;
+            font-family: 'Lato', sans-serif;
+        }
+
+        /* Brand */
+        .footer-brand {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #ffffff;
+        }
+
+        .footer-logo-mark {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+        }
+
+        .footer-desc {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #999;
+        }
+
+        /* Titles */
+        .footer-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #ffffff;
+            margin-bottom: 25px;
+        }
+
+        /* Lists */
+        .footer-list li {
+            margin-bottom: 12px;
+        }
+
+        .footer-list a {
+            color: #aaa;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-list a:hover {
+            color: var(--accent-gold);
+            padding-left: 6px;
+        }
+
+        /* Contact */
+        .footer-contact {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            color: #aaa;
+        }
+
+        /* Social Logos */
+        .footer-socials {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .footer-socials a {
+            width: 42px;
+            height: 42px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.4s ease;
+        }
+
+        .footer-socials a:hover {
+            background: var(--accent-gold);
+            color: #0d0d0d;
+            border-color: var(--accent-gold);
+        }
+
+        /* Bottom */
+        .footer-bottom {
+            border-top: 1px solid #222;
+            padding-top: 30px;
+        }
+
+        .footer-copy {
+            font-size: 0.85rem;
+            color: #777;
+            margin: 0;
+        }
+
+        .footer-legal {
+            font-size: 0.85rem;
+            color: #777;
+            margin-left: 20px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .eyeonic-footer {
+                text-align: center;
+            }
+
+            .footer-socials {
+                justify-content: center;
+            }
+
+            .footer-legal {
+                display: inline-block;
+                margin: 10px;
+            }
+        }
+
+        /* ================= SIGNATURE FRAME SECTION ================= */
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #ffffff;
+            transition: all 0.35s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Product Image */
+        .card-img-top {
+            height: 230px;
+            object-fit: contain;
+            padding: 20px;
+            background: linear-gradient(135deg, #f7f9fc, #eef2f7);
+        }
+
+        /* Card Body */
+        .card-body {
+            text-align: center;
+            padding: 22px;
+        }
+
+        /* Product Name */
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #111;
+            letter-spacing: 0.5px;
+        }
+
+        /* Price */
+        .price {
+            font-size: 1.15rem;
+            color: #0d6efd;
+            /* BLUE PRICE */
+            margin-bottom: 18px;
+        }
+
+        /* Add to Cart Button */
+        .btn-add {
+            background: linear-gradient(135deg, #0d6efd, #0a58ca);
+            color: #ffffff;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 24px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            transition: all 0.35s ease;
+        }
+
+        .btn-add:hover {
+            background: linear-gradient(135deg, #0a58ca, #084298);
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(13, 110, 253, 0.4);
+        }
+
+        /* Cart Count Text */
+        #cartCount {
+            color: #0d6efd;
+            font-size: 1.2rem;
+        }
+
+        /* Section Heading */
+        .container>h2 {
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card-img-top {
+                height: 200px;
+            }
+        }
+
+        /* ===============================
+   GLOBAL RESET FOR CARDS
+================================ */
+        .products,
+        .row {
+            align-items: stretch;
+        }
+
+        .card,
+        .shop-card {
+            height: 100%;
+        }
+
+        /* ===============================
+   SHOP / PRODUCT CARDS
+================================ */
+        .shop-card,
+        .products .card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.35s ease;
+        }
+
+        .shop-card:hover,
+        .products .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ===============================
+   IMAGE WRAPPER (SAME SIZE)
+================================ */
+        .shop-img-wrapper,
+        .products .card img {
+            width: 100%;
+            height: 260px;
+            /* SAME HEIGHT EVERYWHERE */
+            object-fit: cover;
+            background: #f5f5f5;
+        }
+
+        /* ===============================
+   BADGES
+================================ */
+        .badge-custom {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 6px 14px;
+            font-size: 12px;
+            border-radius: 50px;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        /* ===============================
+   CARD CONTENT
+================================ */
+        .shop-card h5,
+        .products .card h3 {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .shop-card p,
+        .products .card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* ===============================
+   PRICE STYLING
+================================ */
+        .price,
+        .shop-card .fw-bold {
+            font-size: 20px;
+            font-weight: 800;
+            color: #c9a227;
+            /* GOLD LUXURY */
+        }
+
+        /* ===============================
+   ADD TO CART BUTTON
+================================ */
+        .btn-add,
+        .products button,
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #000, #333);
+            color: #fff;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add:hover,
+        .products button:hover,
+        .add-btn:hover {
+            background: linear-gradient(135deg, #c9a227, #f5d76e);
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        /* ===============================
+   CART COUNTER STYLE
+================================ */
+        .cart,
+        .cart-count,
+        #cartCount {
+            font-weight: bold;
+            color: #000;
+        }
+
+        /* ===============================
+   SECTION HEADINGS
+================================ */
+        h1,
+        .display-4 {
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ===============================
+   RESPONSIVE FIXES
+================================ */
+        @media (max-width: 768px) {
+
+            .shop-img-wrapper,
+            .products .card img {
+                height: 220px;
+            }
+        }
+
+
+        /* ================= GLOBAL ================= */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f6f7fb;
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+            margin: 40px 0 20px;
+            font-weight: 700;
+        }
+
+        /* ================= GRID ================= */
+        .products,
+        .row.g-5 {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* ================= CARD ================= */
+        .card,
+        .shop-card {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+            transition: all 0.35s ease;
+        }
+
+        .card:hover,
+        .shop-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ================= IMAGE ================= */
+        .card img,
+        .shop-img-wrapper img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #f1f1f1;
+        }
+
+        /* ================= CONTENT ================= */
+        .card-body,
+        .card-content,
+        .shop-card .p-4 {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card h3,
+        .shop-card h5 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card p,
+        .shop-card p {
+            font-size: 14px;
+            color: #666;
+            flex-grow: 1;
+        }
+
+        /* ================= PRICE ================= */
+        .price,
+        .shop-card .fw-bold {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c2cff;
+            margin: 15px 0;
+        }
+
+        /* ================= BUTTON ================= */
+        button,
+        .btn-add,
+        .add-btn,
+        .btn-custom-dark {
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, #000, #333);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        button:hover,
+        .btn-add:hover,
+        .add-btn:hover,
+        .btn-custom-dark:hover {
+            background: linear-gradient(135deg, #2c2cff, #1a1aff);
+            transform: scale(1.05);
+        }
+
+        /* ================= BADGE ================= */
+        .badge-custom {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            z-index: 10;
+        }
+
+        /* ================= SHOP IMAGE WRAPPER ================= */
+        .shop-img-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ================= CART DISPLAY ================= */
+        .cart,
+        .cart-count,
+        .text-center p {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 768px) {
+
+            .card img,
+            .shop-img-wrapper img {
+                height: 180px;
+            }
+        }
+
+        .shop-section {
+            padding: 80px 6%;
+            background: #f5f6fa;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .shop-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .brand-accent {
+            letter-spacing: 3px;
+            font-weight: 600;
+            color: #777;
+        }
+
+        .shop-header h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+
+        .cart-text {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* GRID */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        /* CARD */
+        .shop-card {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+            transition: all 0.35s ease;
+            position: relative;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.15);
+        }
+
+        /* IMAGE */
+        .shop-img-wrapper img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        /* CONTENT */
+        .shop-content {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .shop-content h5 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .shop-content p {
+            font-size: 14px;
+            color: #666;
+            flex-grow: 1;
+        }
+
+        /* FOOTER */
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c2cff;
+        }
+
+        /* BUTTON */
+        .shop-card button {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #000, #333);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .shop-card button:hover {
+            background: linear-gradient(135deg, #2c2cff, #1a1aff);
+            transform: scale(1.05);
+        }
+
+        /* BADGE */
+        .badge-custom {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #000;
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .footer-socials a {
+            color: #333;
+            font-size: 20px;
+            margin-right: 12px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-socials a:hover {
+            color: #0077b5;
+            /* LinkedIn blue, change as needed */
+        }
+
+
+        .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.shop-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.shop-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.shop-img-wrapper img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.shop-content {
+    padding: 15px;
+    text-align: center;
+}
+
+.shop-content h5 {
+    margin: 10px 0 5px;
+    font-size: 1.1em;
+}
+
+.shop-content p {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-weight: bold;
+    color: #000; /* Prices in black */
+}
+
+button {
+    padding: 8px 15px;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #333;
+}
+
+.badge-custom {
+    position: absolute;
+    background-color: #000;
+    color: #fff;
+    padding: 3px 8px;
+    font-size: 0.8em;
+    border-radius: 5px;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div id="custom-cursor"></div>
+
+    <div class="top-header">Worldwide Shipping, Complimentary</div>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">EYEONIC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#shop">Collection</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#anatomy">Eyeonic Vision</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Story</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-container">
+        <div class="container">
+            <div class="reveal active">
+                <span class="brand-accent text-white">Eyeonic — See Clearly, Live Elegantly.</span>
+                <h1 class="display-1 fw-bold mb-4">THE MASTERY OF VISION</h1>
+                <p class="lead mb-5 opacity-75">Elegance in every frame.</p>
+                <a href="#shop" class="btn btn-outline-light px-5 py-3 rounded-0 text-uppercase fw-bold"
+                    style="letter-spacing:2px">VIEW THE COLLECTIONS</a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="eyeonic-clinical reveal">
+        <div class="container">
+            <h2 class="eyeonic-clinical-title">
+                The Future of Vision
+            </h2>
+            <p class="eyeonic-clinical-text">
+                The modern world demands more from our eyes than ever. Screens, artificial lighting, and constant visual
+                stimulation affect how we see, work, and feel.
+            </p>
+            <p class="eyeonic-clinical-text">
+                At Eyeonic, we design for this reality. Our lenses reduce digital strain, enhance contrast, and maintain
+                comfort during extended screen use.
+            </p>
+            <p class="eyeonic-clinical-text">
+                Frames are crafted with ophthalmologists and optical engineers, respecting facial balance and natural
+                eye movement. Every curve and angle is intentional.
+            </p>
+            <p class="eyeonic-clinical-text">
+                Each lens is calibrated to reduce fatigue, filter harmful light, and preserve true colors. At Eyeonic,
+                vision isn’t just beautiful — it’s clinically perfected.
+            </p>
+            <div class="eyeonic-conscious-divider"></div>
+            <p class="eyeonic-conscious-quote">
+                We believe the future of luxury is conscious — thoughtful design that
+                respects both the wearer and the world.
+            </p>
+            <p class="eyeonic-conscious-signature">
+                Beyond today’s vision,into tomorrow’s world
+            </p>
+        </div>
+    </section>
+
+
+    <section class="luxe-divider">
+        <div class="container reveal">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h3 class="display-6 italic">"THE EYE IS THE JEWEL OF THE BODY."</h3>
+                    <div style="width: 50px; height: 1px; background: var(--accent-gold); margin: 30px auto;"></div>
+                    <p class="mt-4 small text-uppercase" style="letter-spacing: 3px; color: var(--accent-gold);">
+                        Perfection in Every Curve.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lens-showcase">
+        <div class="container text-center reveal">
+            <span class="brand-accent">Collection</span>
+            <h2 class="display-5 fw-bold mb-5">VISION ESSENTIALS</h2>
+            <div class="row g-4">
+                <div class="col-md-4 lens-card">
+                    <div class="lens-orb">
+                        <img src="data:image/jpeg;base64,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"
+                            alt="Blue Light Lens">
+                    </div>
+                    <h5 class="fw-bold">SUNGLASSES</h5>
+                    <p class="small text-muted px-4">Refined protection meets effortless style. Our sunglasses are
+                        crafted to shield your eyes with advanced UV technology while elevating your look with modern,
+                        statement-making designs.</p>
+                </div>
+                <div class="col-md-4 lens-card">
+                    <div class="lens-orb">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSErYrniBWGeujl_A7VjDvhMbYSjhSAH8QBw&s"
+                            alt="Photochromic Lens">
+                    </div>
+                    <h5 class="fw-bold">SIGNATURE FRAMES</h5>
+                    <p class="small text-muted px-4">Designed to define your personality. From classic silhouettes to
+                        contemporary statements, our frames combine comfort, precision, and timeless craftsmanship for
+                        everyday elegance.</p>
+                </div>
+                <div class="col-md-4 lens-card">
+                    <div class="lens-orb">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnGk9AiHaa9OT6GF-lt9Y6lHt9Q3CaJxFz-g&s"
+                            alt="Polarized Lens">
+                    </div>
+                    <h5 class="fw-bold">LENSES</h5>
+                    <p class="small text-muted px-4">Engineered for clarity and comfort. Our lenses deliver superior
+                        vision with cutting-edge technology, offering protection, durability, and customization tailored
+                        to your lifestyle.
+                    </p>
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="shop" class="shop-section">
+        <div class="container">
+
+            <!-- SECTION HEADER -->
+            <div class="shop-header reveal">
+                <span class="brand-accent">COLLECTION</span>
+                <h2>SIGNATURE FRAMES</h2>
+            </div>
+            
+            <!-- PRODUCT GRID -->
+            <div class="shop-grid">
+            
+                <!-- CARD 1 -->
+                <div class="shop-card reveal">
+                    <span class="badge-custom">Metal</span>
+                    <div class="shop-img-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAv-Jdmzgcu-lYgm1DaOV6x8iBJW63_FWnuQ&s">
+                    </div>
+                    <div class="shop-content">
+                        <h5>AURORA METAL</h5>
+                        <p>Premium Steel</p>
+                        <div class="card-footer">
+                            <span class="price">$299</span>
+                            <button onclick="addToCart()">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- CARD 2 -->
+                <div class="shop-card reveal">
+                    <span class="badge-custom">Titanium</span>
+                    <div class="shop-img-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDJjlHPq0b81O_eHudbkKpFvn-j_ArwR7_JQ&s">
+                    </div>
+                    <div class="shop-content">
+                        <h5>ORION TITANIUM</h5>
+                        <p>Ultra-Light Frame</p>
+                        <div class="card-footer">
+                            <span class="price">$349</span>
+                            <button onclick="addToCart()">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- CARD 3 -->
+                <div class="shop-card reveal">
+                    <span class="badge-custom">Luxury</span>
+                    <div class="shop-img-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCZMrIAnEHDVtnCq9KmmkPCy-nG44eT1I7eA&s">
+                    </div>
+                    <div class="shop-content">
+                        <h5>LUXE STEEL</h5>
+                        <p>Polished Finish</p>
+                        <div class="card-footer">
+                            <span class="price">$279</span>
+                            <button onclick="addToCart()">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- CARD 4 -->
+                <div class="shop-card reveal">
+                    <span class="badge-custom">Alloy</span>
+                    <div class="shop-img-wrapper">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0lIvPhAIA9bKMaZTH2ZWgPPIhJFDcah_fqw&s">
+                    </div>
+                    <div class="shop-content">
+                        <h5>ZENITH ALLOY</h5>
+                        <p>Modern Edge</p>
+                        <div class="card-footer">
+                            <span class="price">$319</span>
+                            <button onclick="addToCart()">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- CARD 5 -->
+                <div class="shop-card reveal">
+                    <span class="badge-custom">Acetate</span>
+                    <div class="shop-img-wrapper">
+                        <img src="https://productimage.zegna.com/is/image/zegna/EZ0229-4720C--F?wid=2250&hei=3000">
+                    </div>
+                    <div class="shop-content">
+                        <h5>AURORA ACETATE</h5>
+                        <p>Handcrafted</p>
+                        <div class="card-footer">
+                            <span class="price">$259</span>
+                            <button onclick="addToCart()">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- CARD 6 -->
+                <div class="shop-card reveal">
+                    <span class="badge-custom">Clear</span>
+                    <div class="shop-img-wrapper">
+                        <img src="https://rocketeyewear.com/cdn/shop/files/1_50d77f1f-fa61-421d-bcbe-95dd7e1b824d.png">
+                    </div>
+                    <div class="shop-content">
+                        <h5>SOLACE CLEAR</h5>
+                        <p>Minimal Look</p>
+                        <div class="card-footer">
+                            <span class="price">$289</span>
+                            <button onclick="addToCart()">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- CARD 7 (New Card) -->
+                <div class="shop-card reveal">
+                    <span class="badge-custom">Titanium</span>
+                    <div class="shop-img-wrapper">
+                        <img src="https://shop.mango.com/assets/rcs/pics/static/T1/fotos/S/17057810_OR_B.jpg?imwidth=2048&imdensity=1&ts=1758105301225">
+                    </div>
+                    <div class="shop-content">
+                        <h5>Aviator Frames</h5>
+                        <p>Ultra-Light Frame</p>
+                        <div class="card-footer">
+                            <span class="price">$349</span>
+                            <button onclick="addToCart()">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- CARD 8 (Extra New Card) -->
+                <div class="shop-card reveal">
+                    <span class="badge-custom">Carbon</span>
+                    <div class="shop-img-wrapper">
+                 <img src=https://www.bonlook.ca/cdn/shop/files/Sophia_ZebraTort_Front_S_2048x2048.jpg?v=1764798509>
+                    </div>
+                    <div class="shop-content">
+                        <h5>CARBON EDGE</h5>
+                        <p>Lightweight & Durable</p>
+                        <div class="card-footer">
+                            <span class="price">$369</span>
+                            <button onclick="addToCart()">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            
+            </div>
+            
+    </section>
+
+
+    <div class="shop-header reveal">
+        <span class="brand-accent">COLLECTION</span>
+        <h2>SUNGLASSES</h2>
+
+    </div>
+    <div class="products">
+
+        <!-- POLARIZED -->
+        <div class="card">
+            <img
+                src=https://images2.ray-ban.com//cdn-record-files-pi/7f07f29c-923a-40ef-821f-a44800f9c4cf/d29b47af-7ccf-434d-838a-ad4200b8528a/0RB4165__601_71__STD__shad__fr.png?impolicy=RB_Product_clone&width=700&bgc=%23f2f2f2>
+            />
+            <div class="card-body">
+                <h3>Polarized Classic</h3>
+                <p>Reduces glare for clear outdoor vision.</p>
+                <div class="price">$49</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img
+                src="https://www.quayaustralia.com.au/cdn/shop/files/Quay_OnTheFly_BlackSmokePol_Front.jpg?v=1751393497" />
+            <div class="card-body">
+                <h3>Polarized Aviator</h3>
+                <p>Timeless design with anti-glare protection.</p>
+                <div class="price">$59</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://sunisok.com/cdn/shop/files/9.jpg?v=1725013807" />
+            <div class="card-body">
+                <h3>Polarized Sport</h3>
+                <p>Perfect for driving and outdoor sports.</p>
+                <div class="price">$65</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img
+                src=https://www.randolphusa.com/cdn/shop/files/PERFECTPAIR-VALENTINESDAY-AVIATORSATINSILVER-SILVERMIRROR-FRONT_600x.jpg?v=1738238851 />
+            <div class="card-body">
+                <h3>Polarized Mirror</h3>
+                <p>Reflective lens with maximum sun defense.</p>
+                <div class="price">$69</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- NON-POLARIZED -->
+        <div class="card">
+            <img
+                src=https://www.hawkersco.com/on/demandware.static/-/Sites-Master-Catalog-Sunglasses/default/dw32bedcac/images/large/HWAV25BBTP_F.jpg />
+            <div class="card-body">
+                <h3>Non-Polarized Black</h3>
+                <p>Stylish everyday sunglasses.</p>
+                <div class="price">$29</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_Whday4eOSZwmy2hV4DrQQZY5fx4_yHAjNw&s" />
+            <div class="card-body">
+                <h3>Non-Polarized Brown</h3>
+                <p>Warm tone lenses for casual wear.</p>
+                <div class="price">$32</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHjrurlFiQT5HjAupqJZmSoAidSmyI51m5Vg&s" />
+            <div class="card-body">
+                <h3>Non-Polarized Round</h3>
+                <p>Retro round frames with modern style.</p>
+                <div class="price">$35</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_0xm9XURpyYqD8OByobMGidcHdCawtWEwLA&s" />
+            <div class="card-body">
+                <h3>Non-Polarized Cat Eye</h3>
+                <p>Fashion-forward elegant design.</p>
+                <div class="price">$38</div>
+                <button onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== JAVASCRIPT CART ===== -->
+    <script>
+        let = 0;
+
+        function addToCart() {
+            cart++;
+            document.getElementById("cartCount").innerText = cart;
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+    <div class="shop-header reveal">
+        <span class="brand-accent">COLLECTION</span>
+        <h2>LENSES</h2>
+
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="products">
+        <!-- PLASTIC -->
+        <div class="card plastic">
+            <img src=https://baileynelson.co.nz/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0891%2F2592%2Ffiles%2FBNA1054_C28OPT-featured-1.jpg%3Fv%3D1753268203&w=1920&q=75
+                alt="Plastic Lens" />
+            <div class="card-content">
+                <h3>Plastic Lens Basic</h3>
+                <p>Lightweight lens for daily comfort.</p>
+                <div class="price">$25</div>
+                <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card plastic">
+            <img src=https://zlenso.com/cdn/shop/files/UZA7423_533x.jpg?v=1714312162
+                alt="Blue Light Lens" />
+            <div class="card-content">
+                <h3>Plastic Blue Light</h3>
+                <p>Protects eyes from digital screens.</p>
+                <div class="price">$30</div>
+                <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card plastic">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAoPa9vaxywv0DTbcYOegL2nqVtRIzSfgTiQ&s"
+                alt="Anti Glare" />
+            <div class="card-content">
+                <h3>Plastic Anti-Glare</h3>
+                <p>Clear vision with reduced reflections.</p>
+                <div class="price">$35</div>
+                <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card plastic">
+           <img src=https://romeoathleticx.com/cdn/shop/files/KC04-11-_3.jpg?v=1739487327&width=1946
+                alt="Photochromic" />
+            <div class="card-content">
+                <h3>Plastic Photochromic</h3>
+                <p>Darkens automatically in sunlight.</p>
+                <div class="price">$40</div>
+                <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- GLASS -->
+        <div class="card glass">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmaCBFzb8o9fJAUQOluwoXgTFoewGmShumDg&s"
+                alt="Glass Lens" />
+            <div class="card-content">
+                <h3>Glass Classic</h3>
+                <p>High clarity traditional glass lens.</p>
+                <div class="price">$45</div>
+                <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card glass">
+            <img src="https://www.fasforartssake.com/cdn/shop/files/OP794Cadenza-Nude-Front.jpg?v=1746544024&width=1920"
+                alt="Optical Glass" />
+            <div class="card-content">
+                <h3>Optical Glass</h3>
+                <p>Precision vision with superior sharpness.</p>
+                <div class="price">$55</div>
+                <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card glass">
+     <img src=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2aBqc8BJhxl-8-D0JTgkRQy9W6qWPls2KMQ&s
+                alt="Glass Anti-Reflective" />
+            <div class="card-content">
+                <h3>Glass Anti-Reflective</h3>
+                <p>Minimizes glare for night driving.</p>
+                <div class="price">$60</div>
+                <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card glass">
+            <img src="https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/453703/item/goods_09_453703_3x4.jpg?width=494"
+                alt="Premium Glass" />
+            <div class="card-content">
+                <h3>Premium Glass UV</h3>
+                <p>Maximum UV protection & durability.</p>
+                <div class="price">$70</div>
+                <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        let cart = 0;
+
+        function addToCart() {
+            cart++;
+            // .innerText ki jagah .textContent use karna behtar practice hai
+            const cartElement = document.getElementById("cart");
+            if (cartElement) {
+                cartElement.textContent = cart;
+            }
+        }
+
+        function filterLenses(type) {
+            const cards = document.querySelectorAll(".card");
+
+            cards.forEach(card => {
+                // "all" check ya class check
+                if (type === "all" || card.classList.contains(type)) {
+                    // Layout kharab na ho isliye "" (empty string) use karein 
+                    // taaki original CSS (flex/grid) wapas aa jaye
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0 reveal">
+                    <span class="brand-accent">Service</span>
+                    <h2 class="display-5 fw-bold mb-4">THE CONCIERGE EXPERIENCE</h2>
+                    <p class="text-muted">Our Concierge Services Include:</p>
+                    <ul class="list-unstyled mt-4">
+                        <li class="mb-3">
+                            <span style="color:var(--accent-gold)"></span>
+                            <h5 class="fw-bold">Private Consultations</h5>
+                            One-on-one guidance with our optical specialists.
+                        </li>
+                        <li class="mb-3">
+                            <span style="color:var(--accent-gold)"></span>
+                            <h5 class="fw-bold">Custom Frame Fittings</h5>
+                            Every curve, angle, and detail is meticulously adjusted to complement
+                            your
+                            features perfectly.
+                        </li>
+                        <li class="mb-3">
+                            <span style="color:var(--accent-gold)"></span>
+                            <h5 class="fw-bold">Lens Personalization</h5>
+                            State-of-the-art optical technologies, precisely customized to support
+                            your
+                            lifestyle, comfort, and clarity.
+                        </li>
+                        <li class="mb-3">
+                            <span style="color:var(--accent-gold)"></span>
+                            <h5 class="fw-bold">At-Home Service</h5>
+                            Experience eyewear fitting, trials, and adjustments in the comfort and
+                            privacy
+                            of your own space.
+                        </li>
+                        <li class="mb-3">
+                            <span style="color:var(--accent-gold)"></span>
+                            <h5 class="fw-bold">Ongoing Care</h5>
+                            From routine maintenance to expert advice, we’re always here to ensure
+                            your
+                            eyewear remains flawless.
+                        </li>
+                        <div class="mt-4 fst-italic text-muted">
+                            Eyeonic isn’t just eyewear — it’s a lifestyle, thoughtfully designed and
+                            perfected for you.
+                        </div>
+                    </ul>
+                </div>
+                <div class="col-lg-6 reveal delay-2">
+                    <img src="ASSETS/STORE.jpeg" class="img-fluid shadow-lg" alt="Concierge Service" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="anatomy" class="section-padding bg-light" style="position: relative;">
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="text-center mb-5 reveal">
+                <span class="brand-accent">Science of Eyeonic Vision</span>
+                <h2 class="display-5 fw-bold">THE EYEONIC OPTIC SYSTEM</h2>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-4 reveal">
+                    <div class="anatomy-feature-card mb-5">
+                        <div class="dynamic-gold-border"></div>
+                        <h6 class="fw-bold text-uppercase mb-2">Optical Clarity</h6>
+                        <p class="small text-muted">–Precise lenses that deliver sharp vision,
+                            reduce
+                            distortion, and protect the eyes.</p>
+                    </div>
+                    <div class="anatomy-feature-card">
+                        <div class="dynamic-gold-border"></div>
+                        <h6 class="fw-bold text-uppercase mb-2">Comfortable Fit </h6>
+                        <p class="small text-muted">– Balanced weight, proper alignment, and all-day
+                            wear
+                            without pressure or slipping.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center reveal delay-1">
+                    <img src="ASSETS/ANOTMY.jpg" class="anatomy-central-img" alt="Engineering Detail" loading="lazy">
+                </div>
+                <div class="col-lg-4 reveal">
+                    <div class="anatomy-feature-card mb-5">
+                        <div class="dynamic-gold-border"></div>
+                        <h6 class="fw-bold text-uppercase mb-2">Quality Materials </h6>
+                        <p class="small text-muted">– Durable, lightweight materials that maintain
+                            strength
+                            and age well.</p>
+                    </div>
+                    <div class="anatomy-feature-card">
+                        <div class="dynamic-gold-border"></div>
+                        <h6 class="fw-bold text-uppercase mb-2">Purposeful Design </h6>
+                        <p class="small text-muted">– Clean, well-proportioned frames that enhance
+                            the face
+                            without distraction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="s_wd_features bg-white section-padding">
+        <div class="container reveal">
+            <h2 class="display-2 mb-5">
+                All the <span class="x_wd_display_circle">features</span><br />
+                done <span class="x_wd_display_underline">right</span><span class="text-o-color-8">.</span>
+            </h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="s_wd_features_item">
+                        <h4>Effortless Online Store
+                        </h4>
+                        <p>Showcase and sell your products seamlessly — plus get a free domain for
+                            one year!
+                        </p>
+                    </div>
+                    <div class="s_wd_features_item">
+                        <h4>Lightning-Fast Checkout
+                        </h4>
+                        <p> Process prescriptions and payments quickly and smoothly.</p>
+                    </div>
+                    <div class="s_wd_features_item">
+                        <h4>Multiple Payment Options
+                        </h4>
+                        <p> Accept credit cards, PayPal, Stripe, Adyen, and more — whatever works
+                            best for
+                            your customers.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="s_wd_features_item">
+                        <h4>Simple Booking System
+                        </h4>
+                        <p> Easily create, manage, and track appointments.</p>
+                    </div>
+                    <div class="s_wd_features_item">
+                        <h4>Promotions & Combos
+                        </h4>
+                        <p> Boost sales with special offers and combo deals tailored to your
+                            customers.</p>
+                    </div>
+                    <div class="s_wd_features_item">
+                        <h4>Real-Time Stock Tracking
+                        </h4>
+                        <p> Stay updated with your inventory anytime, anywhere.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="section-padding bg-light">
+        <div class="container">
+            <div class="row align-items-center gx-5">
+                <div class="col-lg-6 reveal">
+                    <img src="https://media.mivision.com.au/wp-content/uploads/2021/06/News2-269x300.jpg?strip=all"
+                        class="img-fluid" alt="Professor" loading="lazy">
+                </div>
+                <div class="col-lg-6 reveal delay-1">
+                    <span class="brand-accent">CLINICAL STORY –Eyeonic</span>
+                    <h2 class="display-5 fw-bold mb-4">Eyewear That Begins in the Clinic</H2>
+                    <P class="mb-5">Every frame begins with a deep study of the human
+                        eye. World-renowned ophthalmologist Professor Simon Skalicky joined forces
+                        with
+                        engineers and designers to create eyewear that respects both the anatomy of
+                        the face
+                        and the evolving demands of modern life</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="manifesto-section">
+        <div class="container reveal">
+            <h2 class="manifesto-sacred">At Eyeonic, we believe vision is sacred.</h2>
+            <div class="manifesto-text">
+                <p class="mb-5">
+                    Vision is, more than sight—it is the quiet force behind perception,
+                    creativity, confidence, and clarity. We exist to protect that force.
+                </p>
+                <p class="mb-5">
+                    Born from the union of medical science and refined design, Eyeonic was created
+                    for those
+                    who understand that true luxury is not excess—it is precision. Every contour,
+                    hinge, and
+                    lens is engineered with intention, guided by the biological architecture of the
+                    human
+                    face, ensuring comfort, alignment, and optimal vision.
+                </p>
+                <p class="mb-5">
+                    We design eyewear for thinkers, creators, and leaders—individuals who see beyond
+                    the
+                    obvious and choose substance over spectacle. Eyeonic is not worn to be noticed.
+                    It is
+                    worn to see clearly.
+                    <BR>Vision is never improved by chance. It is perfected through science,
+                    patience, and
+                    careful design. Eyeonic represents a new era of eyewear—where clinical accuracy
+                    meets
+                    timeless elegance, and every frame becomes an extension of the wearer’s
+                    identity.
+                </p>
+                <p class="h4 text-uppercase fw-bold" style="letter-spacing: 3px; color: var(--primary-black);">
+                    Eyeonic is not worn to be noticed.
+                </p>
+                <p class="h4 text-uppercase fw-bold" style="letter-spacing: 3px; color: var(--accent-gold);">
+                    It is worn to see clearly.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="eyeonic-prompt reveal">
+        <div class="container text-center">
+            <p class="eyeonic-line">
+                Vision is not improved by chance.<br>
+                It is perfected through <span>science</span>, <span>patience</span>, and
+                <span>restraint</span>.
+            </p>
+            <div class="eyeonic-separator"></div>
+            <p class="eyeonic-paragraph">
+                Eyeonic represents a new era of eyewear — where clinical precision meets
+                timeless design, and every frame becomes an extension of the wearer’s identity.
+            </p>
+            <p class="eyeonic-signoff">
+                Crafted for clarity. Designed for permanence.
+            </p>
+        </div>
+    </section>
+
+    <section class="s_wd_related_apps section-padding bg-light">
+        <div class="container">
+            <h3 class="display-2 mb-4 reveal">One <span class="x_wd_display_underline">need</span>,
+                one
+                <span class="x_wd_display_underline">app</span>.
+            </h3>
+            <p class="lead mb-5 reveal">EXPAND YOUR VISION.</p>
+            <div class="row g-4">
+                <div class="col-md-4 reveal delay-1">
+                    <div class="p-4 bg-white border text-center">
+                        <h5 class="fw-bold">EYEONIC LAB</h5>
+                        <p class="small">Where advanced optical science meets meticulous
+                            craftsmanship—engineered for absolute clarity and comfort.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal delay-2">
+                    <div class="p-4 bg-white border text-center">
+                        <h5 class="fw-bold">VISION PRO</h5>
+                        <p class="small">Cutting-edge eye-tracking technology that maps your vision
+                            with
+                            medical-grade accuracy for unparalleled precision.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 reveal delay-3">
+                    <div class="p-4 bg-white border text-center">
+                        <h5 class="fw-bold">THE LUX</h5>
+                        <p class="small">A private gateway to bespoke services, priority care, and
+                            elevated
+                            eyewear experiences reserved for members only.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white">
+        <div class="container text-center reveal">
+            <span class="brand-accent">Voices</span>
+            <h2 class="display-5 fw-bold mb-5">CLIENT REFLECTIONS</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <p class="testimonial-quote">"The clinical precision of the lenses combined with
+                        the
+                        Italian frame
+                        design is unlike anything I've worn before. Absolute perfection."</p>
+                    <p class="fw-bold">— Julianne S., Fashion Editor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white border-top">
+        <div class="container reveal">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <span class="section-title">OUR HEALTH VISION</span>
+                    <h3 class="fw-bold mb-3 display-6">PRECISION CARE OF MODERN VISION</h3>
+                    <p class="opacity-75 lead">
+                    <p>
+                        In 2026, most of our lives are spent behind screens. Eyeonic’s mission is to
+                        eliminate digital eye strain.
+                        Powered by <strong>Neo-Shield™ technology</strong>, our lenses filter
+                        <strong>99.9%</strong> of harmful HEV light
+                        while preserving true color clarity. We don’t just help you see — we protect
+                        your
+                        future vision.
+                    </p>
+
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="display-1"
+                        style="color: #d4af37; filter: drop-shadow(0 10px 15px rgba(212, 175, 55, 0.2));">
+                        👁️</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="eyeonic-footer">
+        <div class="container">
+
+            <div class="row mb-5 text-start reveal">
+
+                <!-- Brand -->
+                <div class="col-md-4 mb-4">
+                    <div class="footer-brand">
+                        <span class="footer-logo">EYEONIC</span>
+                        <span class="footer-logo-mark">™</span>
+                    </div>
+                    <p class="footer-desc">
+                        Eye Care Made Easy.
+                        since 2012. Crafted for those who see differently.
+                    </p>
+                </div>
+
+                <!-- Shop -->
+                <div class="col-md-2 mb-4">
+                    <h6 class="footer-title">Shop</h6>
+                    <ul class="list-unstyled footer-list">
+                        <li><a href="#">Signature Frames</a></li>
+                        <li><a href="#">Sunglasses</a></li>
+                        <li><a href="#">Lenses</a></li>
+
+                    </ul>
+                </div>
+
+                <!-- Service -->
+                <div class="col-md-2 mb-4">
+                    <h6 class="footer-title">Services</h6>
+                    <ul class="list-unstyled footer-list">
+                        <li><a href="#">Vision Testing & Refraction</a></li>
+                        <li><a href="#">Contact Lens Services</a></li>
+                        <li><a href="#">Comprehensive Eye Examination</a></li>
+                        <li><a href="#">Eye Care</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="col-md-4 mb-4">
+                    <h6 class="footer-title">Contact</h6>
+                    <p class="footer-contact">03345863689</p>
+                    <p class="footer-contact">
+                        Email:
+                        <a href="mailto:private@eyeonic.com" style="color:#fff">private@eyeonic.com</a>
+                    </p>
+
+
+                    <!-- Social Logos -->
+                    <!-- Font Awesome CDN (include once in your <head>) -->
+                    <link rel="stylesheet"
+                        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+                    <div class="footer-socials">
+                        <a href="https://www.instagram.com/yourprofile" aria-label="Instagram" target="_blank"
+                            rel="noopener noreferrer">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.facebook.com/yourprofile" aria-label="Facebook" target="_blank"
+                            rel="noopener noreferrer">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/yourprofile" aria-label="LinkedIn" target="_blank"
+                            rel="noopener noreferrer">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom -->
+            <div class="row footer-bottom">
+                <div class="col-md-6 text-md-start text-center">
+                    <p class="footer-copy">© 2026 Eyeonic. Clinical Luxury Eyewear.</p>
+                </div>
+                <div class="col-md-6 text-md-end text-center">
+                    <a href="#" class="footer-legal">Privacy Policy</a>
+                    <a href="#" class="footer-legal">Terms of Service</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('a, button, .shop-card, .anatomy-feature-card, .lens-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+        });
+
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', reveal);
+        reveal();
+
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').classList.add('scrolled');
+            } else {
+                document.querySelector('.navbar').classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>
